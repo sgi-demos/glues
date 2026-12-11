@@ -40,7 +40,7 @@
    #endif
 #elif defined (__QNXNTO__)
    #include <GL/gl.h>
-#elif defined(_WIN32) && (defined(_M_IX86) || defined(_M_X64))
+#elif defined(_WIN32) && (defined(_M_IX86) || defined(_M_X64)) && !defined(GLUES_GL4ES)
    /* mainly for PowerVR OpenGL ES 1.x win32 emulator */
    #include <GL\gl.h>
    #undef APIENTRY
