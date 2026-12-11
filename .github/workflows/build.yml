@@ -5,6 +5,11 @@ on:
   pull_request:
   workflow_dispatch:
 
+# gl4es commit whose headers glues builds against (sgi-demos/gl4es master).
+# Bump deliberately when gl4es changes, so CI doesn't drift with its master.
+env:
+  GL4ES_REF: 07a079599ff1d736bf193a776838f8e146635488
+
 jobs:
   # ---- Native static lib: Linux, macOS, Windows (MSYS2 CLANG64) ----
   # The Makefile only needs gl4es' headers (GL/gl.h, GL/glu_mangle.h), so
@@ -27,7 +32,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: sgi-demos/gl4es
-          ref: master
+          ref: ${{ env.GL4ES_REF }}
           path: gl4es
 
       - name: Install deps (Windows / MSYS2)
@@ -61,7 +66,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: sgi-demos/gl4es
-          ref: master
+          ref: ${{ env.GL4ES_REF }}
           path: gl4es
 
       - name: Setup Emscripten
